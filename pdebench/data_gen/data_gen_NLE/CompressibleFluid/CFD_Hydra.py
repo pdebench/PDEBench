@@ -510,7 +510,9 @@ def main(cfg: DictConfig) -> None:
         carry = Q, dt_ev
         # directional split
         carry = _update_vis_x(carry)  # x
+        carry = (bc_HD(carry[0], mode=cfg.args.bc), carry[1])
         carry = _update_vis_y(carry)  # y
+        carry = (bc_HD(carry[0], mode=cfg.args.bc), carry[1])
         Q, d_ev = _update_vis_z(carry)  # z
 
         t_vis += dt_ev
